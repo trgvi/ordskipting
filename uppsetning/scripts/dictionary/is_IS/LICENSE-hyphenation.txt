@@ -1,0 +1,21 @@
+Icelandic hyphenation patterns, version 1.9.1 (T&Co. ehf., 2026)
+
+Trained with patgen on:
+- Icelandic Hyphenation Dictionary 2.0
+  Copyright 2020 Kristján Rúnarsson, The Árni Magnússon Institute for
+  Icelandic Studies. Built upon version 1, copyright 1985 Baldur Jónsson
+  and Magnús Gíslason. Licensed under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/).
+  Source: https://github.com/krunars/hyphenation-is
+- Inflected and compound forms derived from that list and the
+  hunspell-is word list, plus manual corrections by T&Co.
+
+Changes: patterns retrained, pre-processed for libhyphen (substrings.pl),
+extra rules for doubled consonants and Icelandic compounds.
+This pattern file is distributed under CC BY 4.0.
+- 1.9.1: fixes from InDesign testing (slepp-ingar; no á-rás inside compounds).
+- 1.9: two-level hyphenation (NEXTLEVEL): compound boundaries first, then
+  hyphenation inside each part with at least two letters (COMPOUNDLEFTHYPHENMIN /
+  COMPOUNDRIGHTHYPHENMIN 2). About a third fewer one-letter fragments in unseen words.
+- 1.8: 434 words where the 1.7 and beta patterns disagreed were reviewed
+  by hand against real Icelandic text and added as exceptions where needed.

@@ -1,0 +1,88 @@
+#!/bin/sh
+# Íslenskar orðskiptingar fyrir Adobe InDesign (Hunspell).
+# Setur íslenskar orðskiptireglur inn í Hunspell-einingu allra InDesign-útgáfna í /Applications.
+set -u
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+
+log() { echo "ordskipting: $*"; }
+[ "${3:-/}" = / ] || { log "Aðeins hægt að setja upp á ræsidisk."; exit 1; }
+
+here="$(cd "$(dirname "$0")" && pwd)"
+dictionary="$here/dictionary/is_IS"
+bundle_name=AdobeHunspellPlugin.bundle
+relative_dict=Contents/SharedSupport/Dictionaries/is_IS
+plist_buddy=/usr/libexec/PlistBuddy
+files="hyph_is_IS.dic LICENSE-hyphenation.txt"
+
+if pgrep -x 'Adobe InDesign' >/dev/null 2>&1; then
+    log "InDesign er í gangi. Lokið InDesign og reynið aftur."
+    exit 1
+fi
+
+install_one() {
+    app_root=$1
+    resources="$app_root/Resources/Dictionaries"
+    bundle="$resources/LILO/Linguistics/Providers/Plugins2/$bundle_name"
+    backup="$resources/.IcelandicHunspell"
+    [ -f "$bundle/Contents/Info.plist" ] || { log "$app_root: engin Hunspell-eining, sleppt."; return 0; }
+
+    # Eldri útgáfur (0.6–0.9) notuðu afritsmöppu með byggingarnúmeri.
+    for legacy in "$resources"/.IcelandicHunspell-*; do
+        [ -d "$legacy/$bundle_name" ] || continue
+        [ -d "$backup" ] || { mkdir -p "$backup" && mv "$legacy/$bundle_name" "$backup/orig"; }
+        rm -rf "$legacy"
+    done
+
+    if [ -d "$bundle/$relative_dict" ] && [ -d "$backup/orig" ]; then
+        log "$app_root: uppfæri fyrri uppsetningu."
+    else
+        # Ný uppsetning, eða InDesign var uppfært og skipti einingunni út: geymum núverandi einingu.
+        rm -rf "$backup"
+        mkdir -m 700 "$backup"
+        ditto "$bundle" "$backup/orig" || return 1
+    fi
+
+    # Alltaf byggt ofan á upprunalegu eininguna, svo eldri stafsetningarskrár fylgja ekki með.
+    staged="$backup/staged"
+    rm -rf "$staged"
+    ditto "$backup/orig" "$staged" || return 1
+    rm -f "$staged/$relative_dict/is_IS.aff" "$staged/$relative_dict/is_IS.dic" "$staged/$relative_dict/LICENSE-spelling.txt"
+    mkdir -p -m 755 "$staged/$relative_dict"
+    for f in $files; do
+        install -m 644 "$dictionary/$f" "$staged/$relative_dict/$f" || return 1
+    done
+    plist="$staged/Contents/Info.plist"
+    for service in HyphenationService; do
+        key=":ALPlugInLanguages:$service"
+        if values=$("$plist_buddy" -c "Print $key" "$plist" 2>/dev/null); then
+            printf '%s\n' "$values" | grep -qx '[[:space:]]*is_IS' ||
+                "$plist_buddy" -c "Add $key: string is_IS" "$plist" || return 1
+        fi
+    done
+    plutil -lint "$plist" >/dev/null || return 1
+    codesign --force --sign - "$staged" >/dev/null 2>&1 || return 1
+    codesign --verify --strict "$staged" || return 1
+
+    rm -rf "$backup/previous"
+    mv "$bundle" "$backup/previous" || return 1
+    if mv "$staged" "$bundle"; then
+        rm -rf "$backup/previous"
+        log "$app_root: íslensk orðskipting uppsett."
+        # Skriftur: stilling við fyrstu ræsingu og „Íslenska í skjalið“ í Scripts-panelnum.
+        mkdir -p "$app_root/Scripts/startup scripts" "$app_root/Scripts/Scripts Panel"
+        install -m 644 "$here/scripts/Islensk-ordskipting-uppsetning.jsx" "$app_root/Scripts/startup scripts/" || log "$app_root: gat ekki sett upp ræsiskriftu."
+        install -m 644 "$here/scripts/Íslenska í skjalið.jsx" "$app_root/Scripts/Scripts Panel/" || log "$app_root: gat ekki sett upp skriftu."
+    else
+        mv "$backup/previous" "$bundle"
+        return 1
+    fi
+}
+
+found=0; failed=0
+for app_root in "/Applications/Adobe InDesign "20*; do
+    [ -d "$app_root" ] || continue
+    found=1
+    install_one "$app_root" || { failed=1; log "$app_root: uppsetning mistókst."; rm -rf "$app_root/Resources/Dictionaries/.IcelandicHunspell/staged"; }
+done
+[ "$found" = 1 ] || { log "Adobe InDesign fannst ekki í /Applications."; exit 1; }
+exit "$failed"

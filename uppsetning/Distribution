@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>Íslensk orðskipting fyrir InDesign</title>
+    <welcome file="welcome.html" mime-type="text/html"/>
+    <conclusion file="conclusion.html" mime-type="text/html"/>
+    <options customize="never" require-scripts="false" rootVolumeOnly="true" hostArchitectures="arm64,x86_64"/>
+    <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
+    <installation-check script="athuga()"/>
+    <script><![CDATA[
+function athuga() {
+    try {
+        var fannst = false;
+        for (var ar = 2020; ar <= 2035; ar++) {
+            if (system.files.fileExistsAtPath('/Applications/Adobe InDesign ' + ar)) { fannst = true; }
+        }
+        if (!fannst) {
+            my.result.title = 'InDesign fannst ekki';
+            my.result.message = 'Adobe InDesign þarf að vera í Forritamöppunni (Applications).';
+            my.result.type = 'Fatal';
+            return false;
+        }
+        if (system.applications.fromIdentifier('com.adobe.InDesign')) {
+            my.result.title = 'Lokaðu InDesign';
+            my.result.message = 'InDesign er opið. Lokaðu því og smelltu svo aftur á Continue.';
+            my.result.type = 'Fatal';
+            return false;
+        }
+    } catch (e) {}
+    return true;
+}
+    ]]></script>
+    <choices-outline>
+        <line choice="default">
+            <line choice="is.tco.indesign.ordskipting"/>
+        </line>
+    </choices-outline>
+    <choice id="default" title="Íslensk orðskipting fyrir InDesign"/>
+    <choice id="is.tco.indesign.ordskipting" visible="false">
+        <pkg-ref id="is.tco.indesign.ordskipting"/>
+    </choice>
+    <pkg-ref id="is.tco.indesign.ordskipting" version="1.9.1" onConclusion="none" installKBytes="0">#ordskipting.pkg</pkg-ref>
+</installer-gui-script>
