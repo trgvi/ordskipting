@@ -1,0 +1,12 @@
+# Íslenska fyrir InDesign: stafsetningarhluti sem samþykkir öll orð.
+# Tilgangur: InDesign skráir íslensku sem fullbúið tungumál (án sviga),
+# en engin orð eru merkt sem villur og engar tillögur gefnar.
+# Hvert tákn er stakt „orð“ og leyfilegt er að setja hvaða tákn sem er saman.
+SET UTF-8
+WORDCHARS 0123456789'’-
+COMPOUNDFLAG X
+COMPOUNDMIN 1
+ONLYMAXDIFF
+MAXDIFF 0
+NOSPLITSUGS
+MAXNGRAMSUGS 0

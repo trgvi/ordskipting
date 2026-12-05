@@ -3,6 +3,7 @@
 # make test    þjálfar samanburðarútgáfu án prófunarfjölskyldna og mælir hana
 # make yfirfara  yfirfer tillogur.tsv
 # make all     build + test
+# make pkg     smíðar uppsetningarpakkann úr uppsetning/ og utgafa/hyph_is_IS.dic
 PY=python3 -I
 B=smidi
 UND=gogn/undantekningar/1-handgerd-mynstur.txt gogn/undantekningar/2-yfirfarin.txt gogn/undantekningar/3-gull.txt
@@ -86,3 +87,9 @@ $(B)/hyph_is_IS-2.dic: $(B)/samskeyti.tex $(B)/hyph_is_IS.dic $(B)/undantekninga
 build2: $(B)/hyph_is_IS-2.dic
 	@$(PY) tools/prof.py $< gogn/arnastofnun.txt gogn/prof/textavillur.txt
 .PHONY: build2
+
+VER=$(shell sed -n 's/.* version="\([0-9.]*\)" format-version.*/\1/p' uppsetning/PackageInfo)
+.PHONY: pkg
+pkg:
+	$(PY) tools/stafsetning.py uppsetning/scripts/dictionary/is_IS
+	$(PY) tools/smida_pkg.py uppsetning utgafa/hyph_is_IS.dic Islensk-ordskipting-InDesign-$(VER).pkg

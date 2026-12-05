@@ -1,6 +1,8 @@
 #!/bin/sh
 # Íslenskar orðskiptingar fyrir Adobe InDesign (Hunspell).
 # Setur íslenskar orðskiptireglur inn í Hunspell-einingu allra InDesign-útgáfna í /Applications.
+# Frá 1.9.2 fylgir stafsetningarhluti sem samþykkir öll orð (is_IS.aff/.dic), svo InDesign
+# skrái íslensku sem fullbúið tungumál og sýni hana ekki í sviga. Engar villur eða tillögur.
 set -u
 export PATH=/usr/bin:/bin:/usr/sbin:/sbin
 
@@ -12,7 +14,7 @@ dictionary="$here/dictionary/is_IS"
 bundle_name=AdobeHunspellPlugin.bundle
 relative_dict=Contents/SharedSupport/Dictionaries/is_IS
 plist_buddy=/usr/libexec/PlistBuddy
-files="hyph_is_IS.dic LICENSE-hyphenation.txt"
+files="hyph_is_IS.dic is_IS.aff is_IS.dic LICENSE-hyphenation.txt"
 
 if pgrep -x 'Adobe InDesign' >/dev/null 2>&1; then
     log "InDesign er í gangi. Lokið InDesign og reynið aftur."
@@ -52,7 +54,7 @@ install_one() {
         install -m 644 "$dictionary/$f" "$staged/$relative_dict/$f" || return 1
     done
     plist="$staged/Contents/Info.plist"
-    for service in HyphenationService; do
+    for service in HyphenationService SpellingService; do
         key=":ALPlugInLanguages:$service"
         if values=$("$plist_buddy" -c "Print $key" "$plist" 2>/dev/null); then
             printf '%s\n' "$values" | grep -qx '[[:space:]]*is_IS' ||

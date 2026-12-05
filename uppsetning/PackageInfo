@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<pkg-info overwrite-permissions="true" relocatable="false" identifier="is.tco.indesign.ordskipting" postinstall-action="none" version="1.9.1" format-version="2" generator-version="InstallCmds-883 (26A434)" auth="root">
+<pkg-info overwrite-permissions="true" relocatable="false" identifier="is.tco.indesign.ordskipting" postinstall-action="none" version="1.9.2" format-version="2" generator-version="InstallCmds-883 (26A434)" auth="root">
     <bundle-version/>
     <upgrade-bundle/>
     <update-bundle/>

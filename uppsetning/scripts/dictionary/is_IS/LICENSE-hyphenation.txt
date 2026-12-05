@@ -1,4 +1,4 @@
-Icelandic hyphenation patterns, version 1.9.1 (T&Co. ehf., 2026)
+Icelandic hyphenation patterns, version 1.9.2 (T&Co. ehf., 2026)
 
 Trained with patgen on:
 - Icelandic Hyphenation Dictionary 2.0
@@ -13,6 +13,8 @@ Trained with patgen on:
 Changes: patterns retrained, pre-processed for libhyphen (substrings.pl),
 extra rules for doubled consonants and Icelandic compounds.
 This pattern file is distributed under CC BY 4.0.
+- 1.9.2: accept-all spelling component (is_IS.aff/.dic) so InDesign lists
+  Icelandic as a full language; no words are flagged. Patterns unchanged.
 - 1.9.1: fixes from InDesign testing (slepp-ingar; no á-rás inside compounds).
 - 1.9: two-level hyphenation (NEXTLEVEL): compound boundaries first, then
   hyphenation inside each part with at least two letters (COMPOUNDLEFTHYPHENMIN /

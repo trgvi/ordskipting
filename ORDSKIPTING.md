@@ -15,6 +15,8 @@ Samantekt fyrir aðstoð við áframhaldandi vinnu. Lýsir verkefninu, reglunum,
 
 Uppsetningin er **eingöngu orðskipting** og engin stafsetningarleiðrétting. Hún var tekin út því íslenska orðasafnið kunni ekki samsett orð og gaf vitlausar tillögur.
 
+Frá 1.9.2 fylgir þó stafsetningarhluti sem **samþykkir öll orð** (`is_IS.aff`/`is_IS.dic`, smíðaður með `tools/stafsetning.py`). Án hans birtir InDesign íslensku í sviga, „(Icelandic)“, í stílum og Character-panel, því tungumálið er þá ekki skráð fyrir stafsetningu. Með honum er íslenska skráð sem fullbúið tungumál, en engin orð eru merkt sem villur og engar tillögur gefnar. Hver bókstafur er stakt „orð“ og leyfilegt er að setja hvaða bókstafi sem er saman (COMPOUNDMIN 1).
+
 ---
 
 ## 2. Opinberar reglur
@@ -81,14 +83,14 @@ Skráin heitir `hyph_is_IS.dic` og er á libhyphen-sniði (Liang-mynstur, sama a
 
 Venjulegur macOS-uppsetningarpakki án `.sh`, sem má dreifa til annarra.
 
-- `Islensk-ordskipting-InDesign-1.8.pkg`: setur inn
+- `Islensk-ordskipting-InDesign-1.9.2.pkg`: setur inn
 - `Fjarlaegja-islenska-ordskiptingu.pkg`: fjarlægir og setur upprunalegu skrárnar aftur
 
 ### Hvað pakkinn gerir
 1. Finnur allar InDesign-útgáfur 2020–2027 í `/Applications`.
 2. Í hverri útgáfu:
-   - setur `hyph_is_IS.dic` í `AdobeHunspellPlugin.bundle/Contents/Resources/Dictionaries/is_IS/`
-   - bætir íslensku við `ALPlugInLanguages:HyphenationService` í `Info.plist`
+   - setur `hyph_is_IS.dic` og stafsetningarhlutann (`is_IS.aff`, `is_IS.dic`) í `AdobeHunspellPlugin.bundle/Contents/Resources/Dictionaries/is_IS/`
+   - bætir íslensku við `ALPlugInLanguages:HyphenationService` og `SpellingService` í `Info.plist`
    - geymir afrit af upprunalegum skrám í `Dictionaries/.IcelandicHunspell/orig`
    - undirritar bundle-ið aftur (ad-hoc `codesign`) svo macOS hleypi því inn
 3. Setur upp tvær InDesign-skriftur:
@@ -103,7 +105,7 @@ Pakkinn er handsmíðaður í Python, án Apple-tóla:
 - HTML-skjáir á íslensku (Resources)
 - postinstall-skriftur
 
-Tólin eru `mkpkg.py`, `xar.py` og `cpio.py`.
+Frumskrárnar eru í `uppsetning/` og pakkinn er smíðaður með `make pkg` (`tools/smida_pkg.py`).
 
 ### Textar í uppsetningu
 - **Heiti:** Íslensk orðskipting fyrir InDesign

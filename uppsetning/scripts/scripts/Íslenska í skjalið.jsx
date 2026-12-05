@@ -15,7 +15,7 @@
         try { doc.textPreferences.typographersQuotes = true; } catch (e) {}
         try {
             var dl = doc.languages.itemByName("Icelandic");
-            if (dl.isValid) { dl.hyphenationVendor = "Hunspell"; dl.doubleQuotes = "„“"; dl.singleQuotes = "‚‘"; }
+            if (dl.isValid) { dl.hyphenationVendor = "Hunspell"; try { dl.spellingVendor = "Hunspell"; } catch (e) {} dl.doubleQuotes = "„“"; dl.singleQuotes = "‚‘"; }
         } catch (e) {}
         try { doc.textDefaults.appliedLanguage = lang; } catch (e) {}
 

@@ -38,5 +38,5 @@ function athuga() {
     <choice id="is.tco.indesign.ordskipting" visible="false">
         <pkg-ref id="is.tco.indesign.ordskipting"/>
     </choice>
-    <pkg-ref id="is.tco.indesign.ordskipting" version="1.9.1" onConclusion="none" installKBytes="0">#ordskipting.pkg</pkg-ref>
+    <pkg-ref id="is.tco.indesign.ordskipting" version="1.9.2" onConclusion="none" installKBytes="0">#ordskipting.pkg</pkg-ref>
 </installer-gui-script>
